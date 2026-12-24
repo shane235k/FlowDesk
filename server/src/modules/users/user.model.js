@@ -57,6 +57,14 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    tutorialDismissed: {
+      type: Boolean,
+      default: false,
+    },
+    tutorialCompletedAt: {
+      type: Date,
+      default: null,
+    },
     resetTokenHash: {
       type: String,
       select: false,
@@ -86,6 +94,8 @@ export function toUserDTO(user) {
     },
     isOnboarded: Boolean(user.isOnboarded),
     onboardedAt: user.onboardedAt || null,
+    tutorialDismissed: Boolean(user.tutorialDismissed),
+    tutorialCompletedAt: user.tutorialCompletedAt || null,
     createdAt: user.createdAt,
     updatedAt: user.updatedAt,
   };

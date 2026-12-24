@@ -4,6 +4,7 @@ import {
   Bell,
   CheckCheck,
   CheckSquare,
+  Compass,
   FolderKanban,
   FolderPlus,
   HelpCircle,
@@ -37,6 +38,7 @@ export default function Topbar({
   user,
   workspaceRole,
   onNavigateSettings,
+  onOpenTutorial,
   onLogout,
 }) {
   const userName = user?.name || 'User';
@@ -221,7 +223,7 @@ export default function Topbar({
 
       {/* Center: Global Search + Primary Create Button */}
       <div className="flex items-center gap-2 flex-1 max-w-xl justify-center">
-        <div ref={searchBoxRef} className="relative flex-1 min-w-0">
+        <div ref={searchBoxRef} data-tour="global-search" className="relative flex-1 min-w-0">
           <Input
             id="global-search"
             type="search"
@@ -343,7 +345,7 @@ export default function Topbar({
           align="right"
           menuClassName="w-48"
           trigger={
-            <Button variant="primary" size="md">
+            <Button variant="primary" size="md" data-tour="create-button">
               <Plus className="h-4 w-4 shrink-0" />
               <span className="hidden sm:inline">Create</span>
             </Button>
@@ -381,8 +383,26 @@ export default function Topbar({
         </Dropdown>
       </div>
 
-      {/* Right: Notifications, Help, User Profile */}
-      <div className="flex items-center gap-1 shrink-0">
+      {/* Right: Tour, Notifications, Help, User Profile */}
+      <div className="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          data-tour="tour-trigger"
+          onClick={onOpenTutorial}
+          title="Open interactive product tour"
+          aria-label="Open product tour"
+          className="group relative inline-flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-[var(--fd-radius-md)] bg-[var(--fd-blue-tint-sm)] border border-[var(--fd-blue)]/40 text-[var(--fd-blue)] hover:bg-[var(--fd-blue)] hover:text-white hover:border-[var(--fd-blue)] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+        >
+          <Compass className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden sm:inline">Tour</span>
+          {!user?.tutorialDismissed && (
+            <span
+              aria-hidden="true"
+              className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--fd-blue)] group-hover:bg-white border border-white"
+            />
+          )}
+        </button>
+
         <Dropdown
           align="right"
           menuClassName="w-80"
@@ -390,6 +410,7 @@ export default function Topbar({
             <Button
               variant="ghost"
               size="icon-sm"
+              data-tour="notifications-button"
               aria-label="Notifications"
               title="Notifications"
               className="relative"

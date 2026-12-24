@@ -18,11 +18,11 @@ import {
 import { Avatar, Button, Dropdown } from '../ui/index.js';
 
 const MAIN_NAV_ITEMS = [
-  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
-  { label: 'My Tasks', to: '/tasks', icon: CheckSquare },
-  { label: 'Projects', to: '/projects', icon: FolderKanban, expandable: true },
-  { label: 'Team', to: '/team', icon: Users },
-  { label: 'Analytics', to: '/analytics', icon: BarChart3 },
+  { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard, tourId: 'nav-dashboard' },
+  { label: 'My Tasks', to: '/tasks', icon: CheckSquare, tourId: 'nav-tasks' },
+  { label: 'Projects', to: '/projects', icon: FolderKanban, expandable: true, tourId: 'nav-projects' },
+  { label: 'Team', to: '/team', icon: Users, tourId: 'nav-team' },
+  { label: 'Analytics', to: '/analytics', icon: BarChart3, tourId: 'nav-analytics' },
 ];
 
 function NavItemLink({ item, collapsed, onNavigate, trailing }) {
@@ -34,6 +34,7 @@ function NavItemLink({ item, collapsed, onNavigate, trailing }) {
       onClick={onNavigate}
       title={collapsed ? item.label : undefined}
       aria-label={item.label}
+      data-tour={item.tourId}
       className={({ isActive }) =>
         [
           'group relative flex items-center h-10 rounded-[var(--fd-radius-md)] text-[14px] font-medium transition-colors select-none shadow-none focus:outline-none',
@@ -116,7 +117,10 @@ export default function Sidebar({
       </div>
 
       {/* Workspace Selector */}
-      <div className="px-2.5 py-2.5 border-b border-[var(--fd-divider)]">
+      <div
+        data-tour="workspace-switcher"
+        className="px-2.5 py-2.5 border-b border-[var(--fd-divider)]"
+      >
         <Dropdown
           className="w-full"
           menuClassName="w-56"
@@ -268,7 +272,7 @@ export default function Sidebar({
         <div className="my-2 border-t border-[var(--fd-divider)]" />
 
         <NavItemLink
-          item={{ label: 'Settings', to: '/settings', icon: Settings }}
+          item={{ label: 'Settings', to: '/settings', icon: Settings, tourId: 'nav-settings' }}
           collapsed={isCollapsed}
           onNavigate={isMobile ? onCloseMobile : undefined}
         />

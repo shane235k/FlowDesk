@@ -50,6 +50,13 @@ export async function updateProfile(userId, updates) {
         true,
     };
   }
+  if (updates.tutorialDismissed !== undefined) {
+    user.tutorialDismissed = updates.tutorialDismissed;
+  }
+  if (updates.tutorialCompleted === true) {
+    user.tutorialDismissed = true;
+    user.tutorialCompletedAt = user.tutorialCompletedAt || new Date();
+  }
 
   await user.save();
   return {

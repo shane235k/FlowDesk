@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useWorkspace } from '../../context/WorkspaceContext.jsx';
 import { ErrorState, Spinner } from '../ui/index.js';
+import ProductTour from './ProductTour.jsx';
 import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
 
@@ -22,7 +23,7 @@ const ROUTE_TITLES = {
 export default function AppShell({ children = null }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, updateTutorialState } = useAuth();
   const {
     workspaces,
     activeWorkspace,
@@ -36,6 +37,7 @@ export default function AppShell({ children = null }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [tourForceOpen, setTourForceOpen] = useState(false);
 
   const pageTitle = ROUTE_TITLES[location.pathname] || 'FlowDesk';
 
@@ -57,6 +59,7 @@ export default function AppShell({ children = null }) {
         user={user}
         workspaceRole={workspaceRole}
         onNavigateSettings={() => navigate('/settings')}
+        onOpenTutorial={() => setTourForceOpen(true)}
         onLogout={handleLogout}
       />
 
@@ -87,6 +90,14 @@ export default function AppShell({ children = null }) {
           )}
         </main>
       </div>
+
+      <ProductTour
+        user={user}
+        forceOpen={tourForceOpen}
+        onClearForceOpen={() => setTourForceOpen(false)}
+        onEnsureSidebarExpanded={() => setSidebarCollapsed(false)}
+        onPersistTutorial={updateTutorialState}
+      />
     </div>
   );
 }

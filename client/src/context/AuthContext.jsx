@@ -72,6 +72,12 @@ export function AuthProvider({ children }) {
     );
   }, []);
 
+  const updateTutorialState = useCallback(async (payload) => {
+    const { user: updatedUser } = await authService.updateProfile(payload);
+    setUser(updatedUser);
+    return updatedUser;
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -82,6 +88,7 @@ export function AuthProvider({ children }) {
         register,
         logout,
         markOnboarded,
+        updateTutorialState,
         refreshUser: restoreSession,
       }}
     >

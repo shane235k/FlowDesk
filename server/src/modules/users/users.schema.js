@@ -15,6 +15,8 @@ export const updateProfileSchema = z
         emailNotifications: z.boolean().optional(),
       })
       .optional(),
+    tutorialDismissed: z.boolean().optional(),
+    tutorialCompleted: z.boolean().optional(),
   })
   .strict();
 

@@ -322,4 +322,34 @@ describe('FlowDesk Block 1 — Auth & Profile API', () => {
     assert.equal(missingRes.status, 200);
     assert.deepEqual(existingRes.data, missingRes.data);
   });
+
+  it('18. Tutorial dismissal and completion persist on the user profile', async () => {
+    const reg = await api('/auth/register', {
+      method: 'POST',
+      body: { name: 'Tour User', email: 'tour@flowdesk.dev', password: 'Password123!' },
+    });
+    assert.equal(reg.status, 201);
+    assert.equal(reg.data.data.user.tutorialDismissed, false);
+    assert.equal(reg.data.data.user.tutorialCompletedAt, null);
+
+    const token = reg.data.data.token;
+
+    const dismissRes = await api('/users/me', {
+      method: 'PATCH',
+      token,
+      body: { tutorialDismissed: true },
+    });
+    assert.equal(dismissRes.status, 200);
+    assert.equal(dismissRes.data.data.user.tutorialDismissed, true);
+    assert.equal(dismissRes.data.data.user.tutorialCompletedAt, null);
+
+    const completeRes = await api('/users/me', {
+      method: 'PATCH',
+      token,
+      body: { tutorialCompleted: true },
+    });
+    assert.equal(completeRes.status, 200);
+    assert.equal(completeRes.data.data.user.tutorialDismissed, true);
+    assert.ok(completeRes.data.data.user.tutorialCompletedAt);
+  });
 });
