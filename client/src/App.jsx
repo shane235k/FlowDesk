@@ -4,8 +4,7 @@ import { Card, EmptyState, ErrorState, Spinner } from './components/ui/index.js'
 import { AuthProvider, useAuth } from './context/AuthContext.jsx';
 import { WorkspaceProvider, useWorkspace } from './context/WorkspaceContext.jsx';
 import { SocketProvider } from './context/SocketContext.jsx';
-import LoginPage from './pages/auth/LoginPage.jsx';
-import RegisterPage from './pages/auth/RegisterPage.jsx';
+import AuthPage from './pages/auth/AuthPage.jsx';
 import AcceptInvitePage from './pages/auth/AcceptInvitePage.jsx';
 import InvitationsPage from './pages/InvitationsPage.jsx';
 import OnboardingWorkspacePage from './pages/OnboardingWorkspacePage.jsx';
@@ -146,11 +145,11 @@ function AppRoutes() {
     <Routes>
       <Route
         path="/login"
-        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <LoginPage />}
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <AuthPage initialMode="login" />}
       />
       <Route
         path="/register"
-        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <RegisterPage />}
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <AuthPage initialMode="register" />}
       />
       <Route path="/invitations/accept" element={<AcceptInvitePage />} />
       <Route
